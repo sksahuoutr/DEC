@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head:
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ICIMSP 2027 - Digital Electronics Circuits Quiz | OUTR Student Assessment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f0f8ff;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    header {
+      background: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #dce7f5;
+    }
+
+    .header-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .logo-left img, .logo-right img {
+      max-height: 75px;
+      width: auto;
+      object-fit: contain;
+    }
+    
+    .header-center {
+      text-align: center;
+    }
+
+    .header-center p:first-child {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0f2b4d;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.2rem;
+    }
+
+    .header-center p:last-child {
+      color: #2c5282;
+      font-size: 0.9rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 20px;
+    }
+
+    .quiz-section-wrapper {
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e2edff;
+    }
+
+    .quiz-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      transition: all 0.2s;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      margin-bottom: 0.4rem;
+    }
+
+    .input-group input, .input-group select {
+      width: 100%;
+      background: #f9fcff;
+      border: 1px solid #cbdde9;
+      border-radius: 1.5rem;
+      padding: 12px 18px;
+      color: #0f2b3d;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .input-group input:focus, .input-group select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+
+    .btn-start-quiz, .submit-final-btn {
+      background: linear-gradient(105deg, #2563eb, #1e40af);
+      border: none;
+      border-radius: 2.5rem;
+      padding: 13px 24px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(37,99,235,0.3);
+    }
+
+    .btn-start-quiz:hover, .submit-final-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(105deg, #3b82f6, #1e3a8a);
+    }
+
+    .quiz-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid #e0edfc;
+    }
+
+    .timer-box, .q-counter {
+      background: #eff6ff;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1e3a8a;
+    }
+
+    .question-text {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 1rem 0 1.6rem;
+      color: #0f2b3d;
+      line-height: 1.4;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .option-item {
+      background: #f8fafc;
+      border-radius: 2rem;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      border: 1px solid #cfdfed;
+      transition: 0.1s linear;
+    }
+
+    .option-item:hover {
+      background: #eef4ff;
+      transform: translateX(5px);
+    }
+
+    .option-item.selected {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px #bfdbfe;
+    }
+
+    .option-letter {
+      background: #ffffff;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 40px;
+      font-weight: 800;
+      margin-right: 16px;
+      color: #1e40af;
+      border: 1px solid #b9d0f0;
+    }
+
+    .option-text {
+      flex: 1;
+      font-weight: 500;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0.5rem 0 1.2rem;
+    }
+
+    .nav-buttons button {
+      background: #e4edf9;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 2rem;
+      font-weight: 600;
+      color: #1f3a64;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .nav-buttons button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .score-badge {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: #eef2ff;
+      display: inline-block;
+      padding: 0.4rem 2rem;
+      border-radius: 80px;
+      margin: 1rem 0;
+      color: #1e3a8a;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: #4b6b8f;
+      border-top: 1px solid #cde0f0;
+      margin-top: 2rem;
+      background: #fff;
+    }
+
+    .guide-box {
+      background: #fefce8;
+      border-left: 5px solid #3b82f6;
+      padding: 1rem 1.5rem;
+      border-radius: 1rem;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: #2c3e66;
+    }
+
+    @media (max-width: 700px) {
+      .quiz-section-wrapper { padding: 1rem; }
+      .question-text { font-size: 1.1rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .header-center p:first-child { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-left">
+      <img src="outr-logo.png" alt="OUTR Official Logo" onerror="this.onerror=null; this.parentElement.innerHTML='<div style=\'background:#1e3a8a; padding:8px 16px; border-radius:12px; color:white; font-weight:bold;\'>OUTR<span style=\'font-size:12px; margin-left:5px;\'>Bhubaneswar</span></div>'">
+    </div>
+    <div class="header-center">
+      <p>School of Electronic Sciences</p>
+      <p>Odisha University of Technology and Research, Bhubaneswar, Odisha</p>
+    </div>
+    <div class="logo-right">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Crect width='100' height='70' fill='%230f3b5c' rx='10'/%3E%3Ctext x='50' y='43' font-size='24' text-anchor='middle' fill='white' font-weight='bold'%3EDEC%3C/text%3E%3C/svg%3E" alt="DEC logo">
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="quiz-section-wrapper">
+      <h2 style="text-align:center; margin-bottom:0.25rem; color:#0c4a6e;">⚡ DIGITAL ELECTRONICS CIRCUITS</h2>
+      <p style="text-align:center; color:#2c5282; margin-bottom:1.8rem;">🎓 20 Random Questions from 50 advanced MCQ bank | 0.5 mark each → Total 10 marks | ⏱️ 15 minutes total</p>
+
+      <!-- REGISTRATION PANEL -->
+      <div id="registerPanel" class="quiz-card">
+        <div class="form-row">
+          <div class="input-group"><label><i class="fas fa-user-graduate"></i> Full Name *</label><input type="text" id="studentName" placeholder="e.g., Ayesha Mohanty"></div>
+          <div class="input-group"><label><i class="fas fa-id-card"></i> Registration No. *</label><input type="text" id="regNumber" placeholder="OUTR/ECE/2025/101"></div>
+        </div>
+        <div class="form-row">
+          <div class="input-group"><label><i class="fas fa-code-branch"></i> Branch *</label><input type="text" id="branch" placeholder="CSE / ECE / EEE / IT"></div>
+          <div class="input-group"><label><i class="fas fa-calendar-alt"></i> Year *</label><select id="yearSelect"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>PG</option></select></div>
+        </div>
+        <div class="input-group"><label><i class="fas fa-envelope"></i> University Email (OUTR/Others) *</label><input type="email" id="studentEmail" placeholder="student@outr.ac.in"></div>
+        <button id="startQuizBtn" class="btn-start-quiz"><i class="fas fa-hourglass-half"></i> Start Quiz (RANDOM 20 / 50)</button>
+        <div id="registerError" class="error-msg"></div>
+        <div style="margin-top:1rem; font-size:0.75rem; text-align:center; color:#4a627a;">✅ Advanced digital circuits: flip-flops, timing, ADC/DAC, CMOS, metastability, state machines. Responses saved to Google Sheet.</div>
+      </div>
+
+      <!-- QUIZ PANEL -->
+      <div id="quizPanel" class="quiz-card hidden">
+        <div class="quiz-header-bar">
+          <div class="q-counter"><span>📋 Question</span> <span id="currentQ">1</span>/<span id="totalQuestions">20</span></div>
+          <div class="timer-box"><span>⏱️ Remaining</span> <span id="globalTimer">15:00</span></div>
+        </div>
+        <div id="quizDynamicArea">
+          <div class="question-text" id="questionText"></div>
+          <div class="options-list" id="optionsList"></div>
+        </div>
+        <div class="nav-buttons">
+          <button id="prevBtnQuiz" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+          <button id="nextBtnQuiz">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+        <button id="finalSubmitQuiz" class="submit-final-btn"><i class="fas fa-cloud-upload-alt"></i> Submit & Save to Google Sheet</button>
+        <div id="quizWarnMsg" class="error-msg"></div>
+      </div>
+
+      <!-- RESULT PANEL -->
+      <div id="resultPanel" class="quiz-card hidden" style="text-align:center">
+        <h3 style="color:#155e9e;">📊 Assessment Report</h3>
+        <div class="score-badge" id="finalScoreSpan">0 / 20</div>
+        <p id="resultDetailsMsg" style="color: #2c3e66;">Processing your responses ...</p>
+        <button id="restartQuizGlobal" style="background:#d9e9ff; color:#1e3a8a; padding:10px 28px; border-radius:40px; border:none; margin-top:1rem; cursor:pointer; font-weight:600;"><i class="fas fa-sync-alt"></i> New Attempt</button>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© OUTR, Bhubaneswar | School of Electronic Sciences | DIGITAL ELECTRONICS CIRCUITS (Advanced) | Quiz Design: Sushanta Sahu</p>
+</footer>
+
+<script>
+  // --------------------------------------------------------------
+  // MASTER QUESTION BANK: 50 high-difficulty digital electronics circuits
+  // Questions based on JK flip-flops, CMOS, ADCs, metastability, FSMs, etc.
+  // --------------------------------------------------------------
+  const MASTER_QUIZ_SET = [
+    { text: "A sequential circuit has two JK flip-flops (A and B) and input x: JA = x'·B, KA = x⊕B, JB = A, KB = x+A'. Current state A=1,B=0, x=1. Next state A+B+ ?", options: ["00", "01", "10", "11"], correct: 1 },
+    { text: "Worst-case propagation delay of a 4-bit ripple carry adder: full adder sum delay 2ns, carry delay 1ns, from LSB inputs to MSB sum output?", options: ["6ns", "7ns", "8ns", "9ns"], correct: 2 },
+    { text: "Mealy FSM with 7 states: minimum flip-flops and number of unused states?", options: ["3 flip-flops, 1 unused", "3 flip-flops, 0 unused", "4 flip-flops, 9 unused", "3 flip-flops, 2 unused"], correct: 0 },
+    { text: "Asynchronous 3-bit negative-edge triggered T counter (T=1) starts at 000. After 9 clock pulses output = ?", options: ["001", "010", "100", "111"], correct: 0 },
+    { text: "CMOS circuit F = NOT((A+B)·C). For inverter W/Ln=2, W/Lp=5, equal rise/fall time: what is PMOS size for pull-up network?", options: ["(W/L)p = 10", "(W/L)p = 5", "(W/L)p = 2.5", "(W/L)p = 15"], correct: 0 },
+    { text: "6-bit binary-weighted DAC, Vref=5V, resolution (mV) and output for 101011?", options: ["78.125mV, 3.359V", "156.25mV, 3.515V", "78.125mV, 3.4375V", "156.25mV, 3.125V"], correct: 2 },
+    { text: "10-bit SAR ADC conversion time 10µs, max sampling rate? For 5V FSR, max slew rate to avoid error >1LSB?", options: ["100kS/s, 0.488V/µs", "100kS/s, 0.977V/µs", "200kS/s, 0.488V/µs", "50kS/s, 0.244V/µs"], correct: 0 },
+    { text: "Metastability: resolution time constant τ=0.5ns, available 2ns, clock 500MHz. Initial metastability window for Pfail<1e-6?", options: ["< 0.086ps", "<0.29ps", "<0.58ps", "<1.2ps"], correct: 0 },
+    { text: "4-bit CLA: expression for G3 and P3 in terms of individual gi, pi?", options: ["G3=g3+p3g2+p3p2g1+p3p2p1g0, P3=p3p2p1p0", "G3=g3p3+g2p2, P3=p3+p2", "G3=g3+g2+g1+g0, P3=p3p2p1p0", "G3=g3⊕p3, P3=p3+p2+p1+p0"], correct: 0 },
+    { text: "State transition: S0(00)-0→S1(01), 1→S2(10); S1-0→S0,1→S3(11); S2-0→S3,1→S0; S3-0→S0,1→S1. Minimal D FF next-state logic for D1 (MSB)?", options: ["D1 = Q0'·x + Q1·Q0·x'", "D1 = Q1⊕Q0·x", "D1 = Q1'·Q0·x + Q1·Q0'·x'", "D1 = Q1 ⊕ x"], correct: 2 },
+    { text: "Schmitt trigger vs regular inverter: why choose for noisy clock line?", options: ["Faster switching", "Hysteresis rejects noise glitches", "Lower power", "Higher gain"], correct: 1 },
+    { text: "74LS00 NAND: IIL=-0.4mA, IIH=20µA, IOL=8mA, IOH=-0.4mA. Worst-case fan-out?", options: ["10", "20", "15", "25"], correct: 1 },
+    { text: "Negative-edge triggered T flip-flop using only NAND gates: internal structure avoids race by?", options: ["Master-slave configuration", "Single latch", "Clock gating", "Delay element"], correct: 0 },
+    { text: "555 astable: R1=10k, R2=5k, C=0.1µF. Frequency and duty cycle?", options: ["~476Hz, 60%", "~954Hz, 66.7%", "~476Hz, 66.7%", "~954Hz, 50%"], correct: 0 },
+    { text: "5-inverter ring oscillator, each tpd=500ps. Oscillation freq? With NAND enable?", options: ["200MHz, unchanged", "400MHz, halved", "200MHz, divided by 2", "500MHz, same"], correct: 2 },
+    { text: "ROM 12 address x 8 data lines: capacity in bits? Implement F=Σm(1,3,5,7) which address lines correspond?", options: ["4096 bits, A2A1A0", "32768 bits, A0-A2", "32768 bits, A3-A0", "4096 bits, A0-A3"], correct: 1 },
+    { text: "PLA with 8 inputs, 6 outputs, 16 product terms: programmable connections in AND and OR arrays?", options: ["AND: 128, OR: 96", "AND: 256, OR: 96", "AND: 128, OR: 48", "AND: 256, OR: 48"], correct: 0 },
+    { text: "2-to-1 mux: build positive-edge D FF using only two muxes? Principle?", options: ["Use mux as latch with feedback", "Use mux as clock inverter", "Impossible", "Use mux as SR latch"], correct: 0 },
+    { text: "Verilog: blocking vs nonblocking? Write synchronous 4-bit counter with async reset.", options: ["Blocking = sequential, nonblocking = parallel; always @(posedge clk or negedge rst)", "Nonblocking used in sequential logic", "Both same", "Only nonblocking for combinational"], correct: 0 },
+    { text: "Clock skew=0.3ns, tsu=1ns, th=0.5ns: minimum combinational delay between flip-flops to avoid hold violation?", options: ["0.2ns", "0.5ns", "0.8ns", "0.3ns"], correct: 0 },
+    { text: "8-state FSM one-hot encoding: min flip-flops? How many next-state eqns simplify to 0?", options: ["8 FFs, 0 constant 0", "8 FFs, 8 constant 0", "3 FFs, 0 constant 0", "8 FFs, many zeros"], correct: 0 },
+    { text: "4-bit Johnson counter initial reset: sequence after clocks until repeat? Self-correcting?", options: ["8 states, yes self-correcting", "16 states, no", "4 states, yes", "8 states, not self-correcting"], correct: 0 },
+    { text: "F(A,B,C,D)=ΠM(0,2,5,8,10,13,15) with d(3,7,11,12): minimal SOP using NAND only?", options: ["B'D' + A'C' + BCD", "A'D + B'C' + ABD'", "B'D' + A'C' + B'CD", "A'C' + B'D' + ABC"], correct: 0 },
+    { text: "3-stage pipeline: delays 4,6,5ns; reg tsu/th=0.5ns, tclk-q=1ns. Max freq? Balanced theoretical speedup?", options: ["125MHz, 2.5x", "100MHz, 2.4x", "111MHz, 2.4x", "133MHz, 2.25x"], correct: 2 },
+    { text: "16x1 mux implements XOR of 4 inputs. Data inputs (D0..D15) pattern?", options: ["Alternating 0,1 pattern based on parity", "All ones", "All zeros", "Half high half low"], correct: 0 },
+    { text: "Dynamic CMOS NAND: charge sharing worst-case voltage drop. Internal caps 10fF each, load 50fF, all inputs switch 1→0 after precharge?", options: ["0.2V drop", "0.5V drop", "1.2V drop", "No drop"], correct: 0 },
+    { text: "3-bit digital comparator using full adders: A>B logic derived from?", options: ["Cout of A-B", "Sum bit", "Overflow", "Sign bit"], correct: 0 },
+    { text: "4-bit flash ADC, Vref=8V, number of comparators? Input=5.3V, which comparators high?", options: ["15 comparators, comparators 0-10", "16, 0-9", "15, 0-9", "16, 0-10"], correct: 0 },
+    { text: "8-bit async ripple counter max freq 10MHz. tpd per FF? Synchronous max freq (ignore fanout)?", options: ["12.5ns, 80MHz", "25ns, 40MHz", "12.5ns, 40MHz", "25ns, 80MHz"], correct: 0 },
+    { text: "Transfer characteristic: Vout=VDD for Vin<1V, 0 for Vin>2V, linear in between. VDD=5V. Noise margins?", options: ["NM_L=1V, NM_H=3V", "NM_L=1V, NM_H=2V", "NM_L=2V, NM_H=1V", "NM_L=1.5V, NM_H=2V"], correct: 0 },
+    { text: "VHDL FSM for overlapping '1011' detector: two processes approach.", options: ["One for state, one for next state/output", "Single process only", "Three processes", "Concurrent assignments"], correct: 0 },
+    { text: "4-bit binary weighted R-2R? Actually weighted resistor: R=10k MSB, 2R,4R,8R LSB, Rf=10k, Vref=-10V, output for 1001?", options: ["-5.625V", "-6.25V", "-5.0V", "-7.5V"], correct: 0 },
+    { text: "Verilog wire vs reg? Structural 4-bit ripple adder using full adder modules.", options: ["wire = continuous, reg = procedural; instantiate FAs", "wire = variable, reg = net", "both same", "wire only for inputs"], correct: 0 },
+    { text: "3-bit Gray code counter: next-state eqns for G2,G1,G0 in terms of current Gray bits.", options: ["G2^+ = G2⊕(G1'·G0·x?)", "G2^+ = G2⊕(G1·G0')", "G2^+ = G2⊕G1", "G2^+ = G2'"], correct: 2 },
+    { text: "8-input priority encoder I7 highest: I5=1,I3=1,I1=1 others 0. Output Y2Y1Y0 and V?", options: ["101, valid=1", "100, valid=1", "011, valid=1", "010, valid=1"], correct: 0 },
+    { text: "DRAM cell 30fF, leakage 0.1pA, Vdd=2.5V, refresh to keep >80% initial voltage? Minimum refresh rate?", options: ["~150kHz", "~75kHz", "~300kHz", "~50kHz"], correct: 0 },
+    { text: "Static-1 hazard in F=AB+A'C for B=C=1 when A changes. Elimination method?", options: ["Add consensus term BC", "Add extra inverter", "Change to POS", "Increase delay"], correct: 0 },
+    { text: "Implement F(A,B,C)=Σm(0,2,3,7) using 3-to-8 decoder and OR gates.", options: ["OR outputs of decoder lines 0,2,3,7", "AND of inverted terms", "Use 2-to-4 decoder", "Requires extra gates"], correct: 0 },
+    { text: "4-bit bidirectional shift register with parallel load: S1S0=00 hold,01 shift right,10 shift left,11 load. Use D FF + mux.", options: ["2:1 mux per FF", "4:1 mux per FF", "tri-state buffers", "decoder"], correct: 1 },
+    { text: "5-stage ring counter start 10000: sequence after 10 pulses? Compare to Johnson counter states.", options: ["5 distinct states, Johnson has 10 states", "10 states, ring has 10 states", "5 states, ring has 5 states", "10 states same"], correct: 0 },
+    { text: "CMOS transmission gate Vtn=0.7V, Vtp=-0.7V, VDD=3.3V, C=1. Max pass voltage for input 2V and 3V?", options: ["2V, 2.6V body effect", "2V, 3.3V", "2.5V, 3.3V", "2V, 2.3V"], correct: 0 },
+    { text: "2-bit multiplier using half adders & AND: product expressions P3P2P1P0 for A1A0 * B1B0.", options: ["P0=A0B0, P1=A1B0+A0B1, P2=carry+..., P3=AND", "Full adder needed", "Only AND gates", "Using multiplexer"], correct: 0 },
+    { text: "Clock doubler using XOR + delay: max duty cycle achievable?", options: ["50%", "100%", "75%", "25%"], correct: 0 },
+    { text: "ECL logic: why small swing, low delay but high power?", options: ["Current steering, no saturation", "CMOS style", "High voltage swing", "Resistive load"], correct: 0 },
+    { text: "3-bit R-2R DAC output for 101 in terms of Vref; advantage over weighted?", options: ["Vout = -5Vref/8, only two resistor values", "Vout = -3Vref/4, better matching", "Vout = -5Vref/8, higher precision", "Vout = Vref/2"], correct: 0 },
+    { text: "4-stage LFSR x^4 + x^3 + 1, initial 0001: first 15 outputs maximal length?", options: ["Yes, period 15", "No, period 5", "Yes, period 7", "No, locks to 0"], correct: 0 },
+    { text: "16Kx8 memory chip, 64Kx32 memory system: number of chips and address connections?", options: ["16 chips, 16 address lines for all", "32 chips, 14 lines chip select", "8 chips, 16 lines", "16 chips, 16-bit bus"], correct: 0 },
+    { text: "4-bit carry select adder: group size 2 bits, delay compared to ripple carry (1 gate delay per stage)?", options: ["~3 gate delays vs 4 delays", "Same delay", "Faster by factor 2", "Slower"], correct: 0 },
+    { text: "Sequence detector '010' using single T flip-flop: possible? Justify.", options: ["No, need at least 2 FFs for 3 states", "Yes, with external logic", "Yes, Mealy", "Impossible"], correct: 0 }
+  ];
+
+  // Helper: random 20 unique questions
+  function getRandomQuestions(master, count = 20) {
+    const shuffled = [...master];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled.slice(0, count);
+  }
+
+  let currentQuizSet = [];
+  let TOTAL_QS = 20;
+  const MAX_MARKS = 10;
+  let student = { name: "", regNo: "", branch: "", year: "", email: "" };
+  let answers = [];
+  let currentIdx = 0;
+  let quizActive = false;
+  let submitted = false;
+  let globalSeconds = 15 * 60;
+  let globalTimerInterval = null;
+
+  const registerPanel = document.getElementById('registerPanel');
+  const quizPanel = document.getElementById('quizPanel');
+  const resultPanel = document.getElementById('resultPanel');
+  const nameInp = document.getElementById('studentName');
+  const regInp = document.getElementById('regNumber');
+  const branchInp = document.getElementById('branch');
+  const yearSel = document.getElementById('yearSelect');
+  const emailInp = document.getElementById('studentEmail');
+  const startBtn = document.getElementById('startQuizBtn');
+  const registerErr = document.getElementById('registerError');
+  const currentQSpan = document.getElementById('currentQ');
+  const totalQSpan = document.getElementById('totalQuestions');
+  const globalTimerSpan = document.getElementById('globalTimer');
+  const questionTextDiv = document.getElementById('questionText');
+  const optionsContainer = document.getElementById('optionsList');
+  const prevBtn = document.getElementById('prevBtnQuiz');
+  const nextBtn = document.getElementById('nextBtnQuiz');
+  const submitFinal = document.getElementById('finalSubmitQuiz');
+  const quizWarn = document.getElementById('quizWarnMsg');
+  const finalScoreSpan = document.getElementById('finalScoreSpan');
+  const resultMsg = document.getElementById('resultDetailsMsg');
+  const restartBtn = document.getElementById('restartQuizGlobal');
+
+  const SHEET_API = "https://script.google.com/macros/s/AKfycbzXTLbirdCmuS5YQyOoF0xZQKd_8DvWQ_Tq0fiHUg96o_gaPnNRmJZbw8QrNRf8S87U/exec";
+
+  function formatTime(sec) { let m = Math.floor(sec/60); let s = sec%60; return `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`; }
+  function updateGlobalDisplay() { globalTimerSpan.innerText = formatTime(globalSeconds); }
+  function stopGlobalTimer() { if(globalTimerInterval) { clearInterval(globalTimerInterval); globalTimerInterval = null; } }
+
+  function startGlobalTimerCount() {
+    if(globalTimerInterval) stopGlobalTimer();
+    globalTimerInterval = setInterval(() => {
+      if(!quizActive || submitted) return;
+      if(globalSeconds <= 1) {
+        stopGlobalTimer();
+        if(!submitted && quizActive) submitQuizToSheet(true);
+      } else {
+        globalSeconds--;
+        updateGlobalDisplay();
+        if(globalSeconds === 60) quizWarn.innerText = "⚠️ 1 minute remaining!";
+      }
+    }, 1000);
+  }
+
+  function renderCurrent() {
+    if(!quizActive || !currentQuizSet.length) return;
+    const q = currentQuizSet[currentIdx];
+    questionTextDiv.innerText = q.text;
+    optionsContainer.innerHTML = '';
+    q.options.forEach((opt, idx) => {
+      const div = document.createElement('div');
+      div.className = 'option-item';
+      if(answers[currentIdx] === idx) div.classList.add('selected');
+      const letterSpan = document.createElement('span'); letterSpan.className = 'option-letter'; letterSpan.innerText = String.fromCharCode(65+idx);
+      const textSpan = document.createElement('span'); textSpan.className = 'option-text'; textSpan.innerText = opt;
+      div.appendChild(letterSpan); div.appendChild(textSpan);
+      div.onclick = () => { if(quizActive && !submitted) { answers[currentIdx] = idx; renderCurrent(); } };
+      optionsContainer.appendChild(div);
+    });
+    currentQSpan.innerText = currentIdx+1;
+    prevBtn.disabled = (currentIdx === 0);
+    nextBtn.innerText = (currentIdx === TOTAL_QS-1) ? "📌 Submit Review" : "Next ▶";
+  }
+
+  function goToQuestion(idx) { if(quizActive && !submitted && idx>=0 && idx<TOTAL_QS) { currentIdx = idx; renderCurrent(); } }
+  function onNext() { if(!quizActive || submitted) return; if(currentIdx < TOTAL_QS-1) goToQuestion(currentIdx+1); else { if(confirm("Submit all answers?")) submitQuizToSheet(false); } }
+  function onPrev() { if(quizActive && !submitted && currentIdx>0) goToQuestion(currentIdx-1); }
+
+  async function submitQuizToSheet(isTimeout=false) {
+    if(submitted) return;
+    stopGlobalTimer(); submitted = true; quizActive = false;
+    let correctCount = 0;
+    for(let i=0;i<TOTAL_QS;i++) if(answers[i] !== null && answers[i] === currentQuizSet[i].correct) correctCount++;
+    const marksObtained = (correctCount * 0.5).toFixed(1);
+    let answerSummary = answers.map((ans,i)=>`Q${i+1}:${ans!==null?currentQuizSet[i].options[ans]:"No Answer"}|${(ans!==null && ans===currentQuizSet[i].correct)?"✓":"✗"}`).join(" ; ");
+    const payload = { fullName: student.name, regNumber: student.regNo, branch: student.branch, year: student.year, email: student.email, timestamp: new Date().toISOString(), correctAnswers: correctCount, totalQuestions: TOTAL_QS, totalMarksObtained: marksObtained, percentage: ((correctCount/TOTAL_QS)*100).toFixed(2), answerDetails: answerSummary, timeoutFlag: isTimeout ? "Yes" : "No" };
+    registerPanel.classList.add('hidden'); quizPanel.classList.add('hidden'); resultPanel.classList.remove('hidden');
+    finalScoreSpan.innerText = `${correctCount}/20 (${marksObtained}/${MAX_MARKS} marks)`;
+    resultMsg.innerHTML = `<i class="fas fa-spinner fa-pulse"></i> Saving Sheet...`;
+    try { await fetch(SHEET_API, { method: 'POST', mode: 'no-cors', cache: 'no-cache', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); resultMsg.innerHTML = `✅ Recorded! Score: ${correctCount}/20 (${marksObtained}/10). Great effort in digital circuits!`; } catch(e) { resultMsg.innerHTML = `⚠️ Saved locally. Score: ${correctCount}/20 (${marksObtained}/10).`; localStorage.setItem("quiz_backup_dec", JSON.stringify(payload)); }
+  }
+
+  function initQuiz() {
+    let name = nameInp.value.trim(), reg = regInp.value.trim(), branch = branchInp.value.trim(), year = yearSel.value, email = emailInp.value.trim();
+    if(!name || !reg || !branch || !email || !email.includes('@')) { registerErr.innerText = "❌ All fields & valid email required."; return; }
+    currentQuizSet = getRandomQuestions(MASTER_QUIZ_SET, 20);
+    TOTAL_QS = currentQuizSet.length;
+    student = { name, regNo: reg, branch, year, email };
+    answers = new Array(TOTAL_QS).fill(null);
+    currentIdx = 0; quizActive = true; submitted = false; globalSeconds = 15*60;
+    updateGlobalDisplay(); renderCurrent(); startGlobalTimerCount();
+    registerPanel.classList.add('hidden'); quizPanel.classList.remove('hidden'); resultPanel.classList.add('hidden');
+    quizWarn.innerText = "";
+  }
+  function restartFull() { stopGlobalTimer(); quizActive=false; submitted=false; registerPanel.classList.remove('hidden'); quizPanel.classList.add('hidden'); resultPanel.classList.add('hidden'); nameInp.value=""; regInp.value=""; branchInp.value=""; emailInp.value=""; registerErr.innerText=""; currentQuizSet=[]; }
+  startBtn.addEventListener('click', initQuiz);
+  prevBtn.addEventListener('click', onPrev);
+  nextBtn.addEventListener('click', onNext);
+  submitFinal.addEventListener('click', () => { if(quizActive && !submitted) { let un = answers.filter(a=>a===null).length; if(un>0 && !confirm(`⚠️ ${un} unanswered. Submit anyway?`)) return; submitQuizToSheet(false); } });
+  restartBtn.addEventListener('click', restartFull);
+  totalQSpan.innerText = "20";
+</script>
+</body>
+</html>
